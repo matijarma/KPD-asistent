@@ -6,9 +6,7 @@ Developed for **Aning Usluge d.o.o.** by **Matija Radeljak**.
 
 ![KPD Asistent Banner](https://aning.hr/wp-content/uploads/2026/01/kpd-screenshot-1280x800-2.jpg)
 
----
-
-[chromewebstore.google.com](https://chromewebstore.google.com/detail/kpd-asistent-za-poduzetni/cgpmefodjgjmoeealidledpmpphepial)
+👉 [chromewebstore.google.com](https://chromewebstore.google.com/detail/kpd-asistent-za-poduzetni/cgpmefodjgjmoeealidledpmpphepial)
 
 
 ## ✨ Features
