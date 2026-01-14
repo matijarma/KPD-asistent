@@ -1,0 +1,42 @@
+{
+    "manifest_version": 3,
+    "name": "KPD asistent za poduzetnike",
+    "version": "1.2",
+    "description": "Pomaže u pronalaženju ispravne KPD klasifikacijske oznake.",
+    "icons": {
+        "48": "icons/kpd-logo-64.png",
+        "128": "icons/kpd-logo-256.png"
+    },
+    "action": {
+        "default_icon": "icons/kpd-logo-256.png",
+        "default_title": "KPD asistent > Pretraga",
+        "default_popup": "popup/popup.html"
+    },
+    "permissions": [
+        "contextMenus",
+        "storage",
+        "activeTab"
+    ],
+    "background": {
+        "service_worker": "background/background.js"
+    },
+    "content_scripts": [
+        {
+            "matches": ["<all_urls>"],
+            "js": ["content/content_script.js"],
+            "css": ["content/content.css"]
+        }
+    ],
+    "web_accessible_resources": [
+        {
+            "resources": [
+                "data/kpd.json",
+                "data/synonyms.json",
+                "popup/popup.html",
+                "popup/popup.css",
+                "content/content.css"
+            ],
+            "matches": ["<all_urls>"]
+        }
+    ]
+}

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="hr">
+<!-- 
+    KPD Asistent
+    Projekt: Aning Usluge d.o.o. (aning.hr)
+    Razvoj: Matija Radeljak
+    
+    Ovo je glavni HTML predložak za sučelje ekstenzije.
+    Koristi se u Popup prozoru ekstenzije i unutar Iframe-a na web stranicama.
+-->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KPD asistent</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+
+    <div class="app-shell">
+        
+        <!-- Zaglavlje aplikacije (Header) -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="brand">
+                    <span class="brand-title">KPD Asistent</span>
+                    <span class="brand-subtitle">by Aning Usluge</span>
+                </div>
+                <div class="header-actions">
+                    <button id="themeToggle" class="icon-button" title="Promijeni temu">
+                        <!-- Ikona se ubacuje putem JS-a -->
+                    </button>
+                    <button id="bulkToggle" class="icon-button" title="Grupna obrada">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+                    </button>
+                    <button id="advancedSettingsToggle" class="icon-button" title="Postavke">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Statusna traka (Vidljiva samo u Popup modu) -->
+            <div id="siteStatusBar" class="site-status-bar">
+                <div class="status-info">
+                    <span class="status-indicator"></span>
+                    <div class="status-text">
+                        <span id="statusTitle">Ekstenzija aktivna</span>
+                        <span id="currentDomain" class="domain-sub">...</span>
+                    </div>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="siteStatusToggle">
+                    <span class="slider round"></span>
+                </label>
+            </div>
+            
+            <!-- Napredne postavke (Skriveno prema zadanim postavkama) -->
+            <div id="advancedSettingsPanel" class="settings-panel" hidden>
+                <div class="setting-row">
+                    <label>Način rada (Napredno)</label>
+                    <select id="modeSelect">
+                        <option value="blacklist">Blokiraj odabrane (Standardno)</option>
+                        <option value="whitelist">Dopusti samo odabrane</option>
+                    </select>
+                </div>
+                <p class="settings-help">Promjena načina rada utječe na ponašanje gumba za aktivaciju na svim stranicama.</p>
+            </div>
+        </header>
+
+        <!-- Glavni sadržaj -->
+        <main class="app-main">
+            <!-- Polje za pretragu -->
+            <div class="search-wrapper">
+                <div class="search-input-container">
+                    <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <input type="text" id="searchInput" placeholder="Pretraži KPD oznake..." autocomplete="off">
+                </div>
+            </div>
+
+            <!-- Lista rezultata -->
+            <div id="results" class="results-container">
+                <!-- Rezultati se ubacuju ovdje putem JS-a -->
+            </div>
+
+            <!-- Bulk Mode UI -->
+            <div id="bulkView" class="bulk-container" hidden>
+                <div class="bulk-instructions">
+                    <p>
+                        Zalijepite CSV podatke. Aplikacija automatski prepoznaje stupac s nazivom proizvoda (npr. "usluga", "artikl").
+                        <br>Rezultat spaja sve u 3 stupca: Original | KPD Oznaka | KPD Naziv.
+                    </p>
+                    <div class="bulk-tags">
+                        <span class="bulk-tag">usluga</span>
+                        <span class="bulk-tag">artikl</span>
+                        <span class="bulk-tag">proizvod</span>
+                        <span class="bulk-tag">naziv</span>
+                        <span class="bulk-tag">opis</span>
+                    </div>
+                    <a href="#" id="downloadSampleLink" class="sample-link">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                        Preuzmi primjer CSV-a
+                    </a>
+                </div>
+
+                <div class="bulk-input-area">
+                    <textarea id="bulkInput" placeholder="Zalijepite CSV podatke ovdje..."></textarea>
+                    <label for="bulkFileUpload" class="btn-upload">ili učitaj datoteku</label>
+                    <input type="file" id="bulkFileUpload" accept=".csv,.txt" hidden>
+                </div>
+                
+                <div id="bulkProgress" class="progress-container" hidden>
+                    <div class="progress-header">
+                        <span id="bulkProgressPercent">0%</span>
+                        <span id="bulkProgressCount">0/0</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div id="bulkProgressBar" class="progress-bar-fill"></div>
+                    </div>
+                    <div class="progress-details">
+                        <span id="bulkLiveStatus" class="live-status">Priprema...</span>
+                        <span id="bulkETA">--s</span>
+                    </div>
+                </div>
+
+                <div id="bulkStatus" class="bulk-status"></div>
+
+                <div class="bulk-footer-actions">
+                    <!-- Step 1: Ready to Process -->
+                    <div id="actionGroupProcess" class="action-group">
+                        <button id="bulkProcessBtn" class="btn-primary btn-full" disabled>Obradi podatke</button>
+                    </div>
+
+                    <!-- Step 2: Results -->
+                    <div id="actionGroupResults" class="action-group" hidden>
+                        <button id="bulkDownloadBtn" class="btn-primary" style="flex:2">Preuzmi CSV</button>
+                        <button id="bulkCopyBtn" class="btn-secondary" style="flex:1">Kopiraj</button>
+                        <button id="bulkResetBtn" class="btn-secondary" title="Nova obrada">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="bulkPreview" class="bulk-preview" hidden>
+                    <!-- Table goes here -->
+                </div>
+                
+                <div id="bulkResultsActions" class="bulk-actions-row" style="margin-top: 15px;" hidden>
+                    <button id="bulkDownloadBtn" class="btn-secondary">Preuzmi CSV</button>
+                    <button id="bulkCopyBtn" class="btn-secondary">Kopiraj sve</button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Podnožje (Footer) -->
+        <footer class="app-footer">
+            <a href="https://aning.hr" target="_blank" class="footer-link">
+                Knjigovodstvo i savjetovanje: <strong>Aning Usluge</strong>
+            </a>
+        </footer>
+
+    </div>
+
+    <!-- Skripte -->
+    <script src="../core/mock-api.js"></script>
+    <script src="../core/platform.js"></script>
+    <script src="../core/search-engine.js"></script>
+    <script src="popup.js"></script>
+</body>
+</html>

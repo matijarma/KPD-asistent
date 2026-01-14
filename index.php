@@ -1,0 +1,3 @@
+This directory contains the source code/package of the "KPD asistent" Chrome Extension published by Aning usluge d.o.o. , a company incorporated in Zagreb, Croatia since 1992.
+The chrome extension is available for install here: https://chromewebstore.google.com/detail/kpd-asistent-za-poduzetni/cgpmefodjgjmoeealidledpmpphepial
+This directory and all files and directories in it should not be used directly, they are simply an archive. This file serves to assure any interested party that there is nothing to find here except the exact same code you receive when installing the Chrome extension from the official store.

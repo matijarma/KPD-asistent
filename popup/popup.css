@@ -1,0 +1,679 @@
+/**
+ *  KPD Asistent - Chrome Ekstenzija
+ * ---------------------------------------------------
+ * Ovaj kod je dio besplatnog alata za hrvatske poduzetnike i računovođe.
+ * Projekt razvijen za: Aning Usluge d.o.o. (aning.hr)
+ * Razvoj i strategija: Matija Radeljak
+ * 
+ * Svrha datoteke: Glavni stilovi (CSS) za sučelje ekstenzije.
+ * Definira varijable za teme (Light/Dark mode), tipografiju i raspored elemenata.
+ */
+
+:root {
+    /* Paleta boja - Svijetla tema */
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --bg-app: #ffffff;
+    --bg-header: #ffffff;
+    --bg-surface: #f8fafc;
+    --bg-surface-hover: #f1f5f9;
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --accent-gold: #b45309;
+    --success: #10b981;
+    --danger: #ef4444;
+    
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+}
+
+[hidden] { display: none !important; }
+
+/* Paleta boja - Tamna tema */
+[data-theme="dark"] {
+    --primary: #3b82f6;
+    --primary-hover: #60a5fa;
+    --bg-app: #0f172a;
+    --bg-header: #1e293b;
+    --bg-surface: #1e293b;
+    --bg-surface-hover: #334155;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --border: #334155;
+    --accent-gold: #fbbf24;
+    --success: #34d399;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    width: 400px;
+    height: 600px;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg-app);
+    color: var(--text-main);
+    overflow: hidden;
+}
+
+.app-shell {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+/* --- Zaglavlje (Header) --- */
+.app-header {
+    background: var(--bg-header);
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+}
+
+.brand {
+    display: flex;
+    flex-direction: column;
+}
+
+.brand-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.brand-subtitle {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.header-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.icon-button {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    padding: 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icon-button:hover {
+    background: var(--bg-surface-hover);
+    color: var(--text-main);
+}
+
+/* --- Statusna traka (Site Status Bar) --- */
+.site-status-bar {
+    background: var(--bg-surface);
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid var(--border);
+}
+
+.status-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.status-indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--text-muted);
+    box-shadow: 0 0 0 2px rgba(100, 116, 139, 0.2);
+    transition: background 0.3s;
+}
+
+.active .status-indicator {
+    background: var(--success);
+    box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+}
+
+.status-text {
+    display: flex;
+    flex-direction: column;
+}
+
+#statusTitle {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.domain-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-family: monospace;
+}
+
+/* --- Prekidač (Switch) --- */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 36px;
+    height: 20px;
+}
+
+.switch input { 
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #cbd5e1;
+    transition: .4s;
+    border-radius: 34px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 16px;
+    width: 16px;
+    left: 2px;
+    bottom: 2px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+}
+
+input:checked + .slider {
+    background-color: var(--success);
+}
+
+input:checked + .slider:before {
+    transform: translateX(16px);
+}
+
+/* --- Panel s postavkama --- */
+.settings-panel {
+    background: var(--bg-surface);
+    padding: 12px 20px;
+    border-top: 1px solid var(--border);
+    animation: slideDown 0.2s ease-out;
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.setting-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+.setting-row label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+select {
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg-app);
+    color: var(--text-main);
+    font-size: 13px;
+    outline: none;
+}
+
+.settings-help {
+    margin: 0;
+    font-size: 11px;
+    color: var(--text-muted);
+    line-height: 1.4;
+}
+
+/* --- Glavni sadržaj --- */
+.app-main {
+    flex: 1;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-app);
+}
+
+/* --- Tražilica --- */
+.search-wrapper {
+    padding: 16px 20px 0 20px;
+    flex-shrink: 0;
+}
+
+.search-input-container {
+    position: relative;
+}
+
+.search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+}
+
+#searchInput {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 12px 12px 40px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--bg-surface);
+    color: var(--text-main);
+    font-size: 14px;
+    outline: none;
+    transition: all 0.2s;
+    box-shadow: var(--shadow-sm);
+}
+
+#searchInput:focus {
+    background: var(--bg-app);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+/* --- Rezultati --- */
+.results-container {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0 0 20px 0;
+}
+
+.results-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.result-item {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    transition: background 0.1s;
+    gap: 12px;
+}
+
+.result-item:hover {
+    background: var(--bg-surface);
+}
+
+.result-main {
+    flex: 1;
+}
+
+.result-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.badge-code {
+    font-family: monospace;
+    font-weight: 700;
+    color: var(--text-main);
+    background: var(--border);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+.badge-sector {
+    font-size: 10px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.result-name {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--text-main);
+}
+
+mark {
+    background: rgba(251, 191, 36, 0.4); /* soft gold */
+    color: inherit;
+    padding: 0 1px;
+    border-radius: 2px;
+}
+
+/* --- Gumb za kopiranje --- */
+.btn-copy {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    flex-shrink: 0;
+}
+
+.btn-copy:hover {
+    background: var(--bg-surface-hover);
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+.btn-copy.copied {
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--success);
+    border-color: var(--success);
+}
+
+/* --- Prazna stanja --- */
+.empty-state {
+    padding: 60px 20px;
+    text-align: center;
+    color: var(--text-muted);
+}
+.empty-state p { margin: 0 0 8px 0; }
+.empty-state small { opacity: 0.7; }
+
+/* --- Podnožje (Footer) --- */
+.app-footer {
+    padding: 12px;
+    text-align: center;
+    border-top: 1px solid var(--border);
+    background: var(--bg-surface);
+}
+
+.footer-link {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-decoration: none;
+}
+.footer-link:hover { text-decoration: underline; }
+
+/* --- Prilagodba klizača (Scrollbar) --- */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+}
+
+/* --- Bulk Mode UI --- */
+.bulk-container {
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow-y: auto;
+}
+
+.bulk-input-area {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+}
+
+#bulkInput {
+    width: 100%;
+    flex: 1;
+    min-height: 120px;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg-surface);
+    color: var(--text-main);
+    font-family: monospace;
+    font-size: 12px;
+    resize: none;
+    box-sizing: border-box;
+}
+
+/* --- Action Bar (Bottom Fixed) --- */
+.bulk-footer-actions {
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.action-group {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+}
+
+.action-group[hidden] {
+    display: none !important;
+}
+
+.btn-full {
+    width: 100%;
+    justify-content: center;
+}
+
+.btn-upload {
+    background: transparent;
+    border: 1px dashed var(--border);
+    color: var(--text-muted);
+    font-size: 12px;
+    padding: 8px;
+    text-align: center;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: -8px; /* Pull closer to textarea */
+    margin-bottom: 4px;
+}
+.btn-upload:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    background: var(--bg-surface-hover);
+}
+
+.bulk-actions-row { /* Legacy support or removal */
+    display: none; 
+}
+
+.btn-primary, .btn-secondary {
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+    text-align: center;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+    flex: 1;
+}
+.btn-primary:hover { background: var(--primary-hover); }
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.btn-secondary {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    color: var(--text-main);
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.btn-secondary:hover { background: var(--bg-surface-hover); }
+
+.bulk-preview {
+    margin-top: 20px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.bulk-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+}
+
+.bulk-table th, .bulk-table td {
+    padding: 8px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+
+.bulk-table th {
+    background: var(--bg-surface);
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.bulk-status {
+    margin-top: 12px;
+    font-size: 12px;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+.bulk-status.error { color: var(--danger); }
+.bulk-status.success { color: var(--success); }
+
+/* --- Bulk Instructions & Progress --- */
+.bulk-instructions {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 12px;
+    font-size: 12px;
+}
+
+.bulk-instructions p {
+    margin: 0 0 8px 0;
+    color: var(--text-main);
+    line-height: 1.4;
+}
+
+.bulk-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 8px;
+}
+
+.bulk-tag {
+    background: var(--bg-app);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-family: monospace;
+}
+
+.sample-link {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 11px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+.sample-link:hover { text-decoration: underline; }
+
+.progress-container {
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    background: var(--bg-surface);
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+}
+
+.progress-bar-bg {
+    height: 6px;
+    background: var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background: var(--primary);
+    width: 0%;
+    transition: width 0.1s linear;
+}
+
+.progress-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 4px;
+}
+
+.progress-details {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: var(--text-muted);
+    font-family: monospace;
+    margin-top: 4px;
+}
+
+.live-status {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 60%;
+    font-style: italic;
+    color: var(--text-muted);
+    opacity: 0.8;
+}
